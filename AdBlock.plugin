@@ -2,8 +2,8 @@
 #!desc=屏蔽腾讯广点通、快手磁力引擎、Sigmob 及视频应用自有广告接口（整理自 Quantumult X 抓包）
 #!author=sea-001
 #!system=ios
-#!date=2026-12-01 20:03:00
-#!version=1.1.3
+#!date=2026-12-01 20:08:00
+#!version=1.1.4
 
 [Rule]
 # 腾讯广点通
@@ -31,6 +31,9 @@ URL-REGEX,^https://vsres\.mqnqrdg\.cn/vod1/banner/,REJECT
 URL-REGEX,^https://vsres\.mqnqrdg\.cn/vod1/units/,REJECT
 URL-REGEX,^https://vcache\.zwtlzch\.cn/v2/config/units\.capi,REJECT
 URL-REGEX,^https://vlogic\.qvfic\.com/app/announcements,REJECT
+URL-REGEX,^https?://[^/]+/vod1/units/,REJECT
+URL-REGEX,^https?://[^/]+/vod1/banner/,REJECT
+IP-CIDR,103.39.111.180/32,REJECT
 
 [MITM]
-hostname = vsres.mqnqrdg.cn, vsres.qbhxzmv.cn, vcache.zwtlzch.cn, vlogic.qvfic.com
+hostname = vsres.mqnqrdg.cn, vsres.qbhxzmv.cn, 103.39.111.180, vcache.zwtlzch.cn, vlogic.qvfic.com
