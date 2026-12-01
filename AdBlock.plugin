@@ -2,8 +2,8 @@
 #!desc=屏蔽腾讯广点通、快手磁力引擎、Sigmob 及视频应用自有广告接口（整理自 Quantumult X 抓包）
 #!author=sea-001
 #!system=ios
-#!date=2026-11-16 21:52:00
-#!version=1.0.0
+#!date=2026-12-01 19:16:00
+#!version=1.1.0
 
 [Rule]
 # 腾讯广点通
@@ -24,3 +24,8 @@ DOMAIN,v66-ad.ndcjl.com,REJECT
 # 应用自有广告接口（只拦这两个路径，不影响看视频）
 URL-REGEX,^http://43\.136\.81\.215/zx/api/ad/start/cp,REJECT
 URL-REGEX,^http://43\.136\.81\.215/zx/api/banners,REJECT
+# 2026-12-01 新抓包：新视频应用的 banner/units 广告与公告接口（不拦封面和播放）
+URL-REGEX,^https://vsres\.mqnqrdg\.cn/vod1/banner/,REJECT
+URL-REGEX,^https://vsres\.mqnqrdg\.cn/vod1/units/,REJECT
+URL-REGEX,^https://vcache\.zwtlzch\.cn/v2/config/units\.capi,REJECT
+URL-REGEX,^https://vlogic\.qvfic\.com/app/announcements,REJECT
