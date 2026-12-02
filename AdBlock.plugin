@@ -2,8 +2,8 @@
 #!desc=屏蔽腾讯广点通、快手磁力引擎、Sigmob、视频应用广告接口及汽水音乐开屏广告
 #!author=sea-001
 #!system=ios
-#!date=2026-12-02 22:06:00
-#!version=1.2.0
+#!date=2026-12-02 22:08:00
+#!version=1.2.1
 
 [Rule]
 # 腾讯广点通
@@ -34,12 +34,7 @@ URL-REGEX,^https://vlogic\.qvfic\.com/app/announcements,REJECT
 URL-REGEX,^https?://[^/]+/vod1/units/,REJECT
 URL-REGEX,^https?://[^/]+/vod1/banner/,REJECT
 IP-CIDR,103.39.111.180/32,REJECT
-# 汽水音乐（BDmusic 抓包域名，脚本处理开屏接口）
-DOMAIN,ads5-normal-hl.zijieapi.com,REJECT
-DOMAIN,p9-ad-sign.byteimg.com,REJECT
-DOMAIN,imp.voiceads.cn,REJECT
-DOMAIN,tap-dsp.iem.taptap.cn,REJECT
-DOMAIN,dig.bdurl.net,REJECT
+# 汽水音乐只用脚本清开屏，不拦广告域名，避免影响奖励广告
 
 [Script]
 QishuiSplash = type=http-response, pattern=^https?:\/\/api5-l.\.qishui\.com\/luna\/advert\/splash\/(brand|launch)\/retrieve, requires-body=true, script-path=https://raw.githubusercontent.com/sea-001/ark/main/BDmusic_loon.js
