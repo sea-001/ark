@@ -2,8 +2,8 @@
 #!desc=屏蔽腾讯广点通、快手磁力引擎、Sigmob、视频应用广告接口及汽水音乐开屏广告
 #!author=sea-001
 #!system=ios
-#!date=2026-12-08 20:20:00
-#!version=1.2.8
+#!date=2026-12-08 20:24:00
+#!version=1.2.9
 
 [Rule]
 # 腾讯广点通
@@ -66,6 +66,18 @@ DOMAIN,adn.51wnl-cq.com,REJECT
 DOMAIN,ad.51wnl-cq.com,REJECT
 # 趣头条广告曝光/点击上报与素材（qquanquan.com），穿山甲配置与试玩 SDK 已在上面拦了，本次抓包里也是 404
 DOMAIN-SUFFIX,qquanquan.com,REJECT
+# 2026-12-08 新抓包：2345 万年历（ECalendar 10.1.1，cn.etouch.ecalendar），与上面那个中华万年历不是同一个 App
+# 它的广告走三家聚合：微鲤 weliads（sdk/ad/get 下发穿山甲插屏任务，ssp/ad/list 返回美团/点评广告，log-wlad 一次抓包刷了 949 条曝光日志）、元启之光 yuanqizhiguang（adx/sdk/ad/get、ssp/ad/list）、leadmoad 竞价（/api/v1/ad/bidding）；不拦 rili.cn/etouch.cn 的日历、天气与内容接口
+DOMAIN-SUFFIX,weliads.com,REJECT
+DOMAIN-SUFFIX,yuanqizhiguang.cn,REJECT
+DOMAIN-SUFFIX,leadmoad.com,REJECT
+# 随身云广告池与数据上报（v2-client.suishenyun.cn 是账号登录，不拦）
+DOMAIN,pc.suishenyun.net,REJECT
+DOMAIN,log-dmp.suishenyun.cn,REJECT
+# 2345 自有广告上报与美团 DSP 曝光上报
+DOMAIN,trrs-adp.2345.com,REJECT
+DOMAIN,api-adp.2345.com,REJECT
+DOMAIN,impdsp.meituan.com,REJECT
 
 [Script]
 QishuiSplash = type=http-response, pattern=^https?:\/\/api5-l.\.qishui\.com\/luna\/advert\/splash\/(brand|launch)\/retrieve, requires-body=true, script-path=https://raw.githubusercontent.com/sea-001/ark/main/BDmusic_loon.js
