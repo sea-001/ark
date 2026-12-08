@@ -2,8 +2,8 @@
 #!desc=屏蔽腾讯广点通、快手磁力引擎、Sigmob、视频应用广告接口及汽水音乐开屏广告
 #!author=sea-001
 #!system=ios
-#!date=2026-12-08 20:24:00
-#!version=1.2.9
+#!date=2026-12-08 20:28:00
+#!version=1.2.10
 
 [Rule]
 # 腾讯广点通
@@ -78,10 +78,17 @@ DOMAIN,log-dmp.suishenyun.cn,REJECT
 DOMAIN,trrs-adp.2345.com,REJECT
 DOMAIN,api-adp.2345.com,REJECT
 DOMAIN,impdsp.meituan.com,REJECT
+# 2026-12-08 新抓包：中国天气（ChinaWeather 9.1.08），开屏在自有接口 appinipagenew（返回中国人民保险的图），不拦天气、定位与视频内容
+# 拦接口本身要 MITM 看路径；图片域名 stqt.weathercn.com 整域拦，不用 MITM，防缓存图之外的拉取
+URL-REGEX,^https?://tqtdata\.weathercn\.com/appinipagenew/,REJECT
+DOMAIN,stqt.weathercn.com,REJECT
+# 归因/统计上报
+DOMAIN,me.cpatrk.net,REJECT
+DOMAIN,tdsdk.cpatrk.net,REJECT
 
 [Script]
 QishuiSplash = type=http-response, pattern=^https?:\/\/api5-l.\.qishui\.com\/luna\/advert\/splash\/(brand|launch)\/retrieve, requires-body=true, script-path=https://raw.githubusercontent.com/sea-001/ark/main/BDmusic_loon.js
 QishuiAdsConfig = type=http-response, pattern=^https?:\/\/api5-l.\.qishui\.com\/luna\/ads\/config, requires-body=true, script-path=https://raw.githubusercontent.com/sea-001/ark/main/BDmusic_loon.js
 
 [MITM]
-hostname = vsres.mqnqrdg.cn, vsres.qbhxzmv.cn, 103.39.111.180, vcache.zwtlzch.cn, vlogic.qvfic.com, api5-lf.qishui.com, api5-lq.qishui.com, api.sef5w7.com, webcast-open.douyin.com, lf-cdn-tos.bytescm.com, img2.360buyimg.com
+hostname = vsres.mqnqrdg.cn, vsres.qbhxzmv.cn, 103.39.111.180, vcache.zwtlzch.cn, vlogic.qvfic.com, api5-lf.qishui.com, api5-lq.qishui.com, api.sef5w7.com, webcast-open.douyin.com, lf-cdn-tos.bytescm.com, img2.360buyimg.com, tqtdata.weathercn.com
