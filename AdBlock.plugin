@@ -2,8 +2,8 @@
 #!desc=屏蔽腾讯广点通、快手磁力引擎、Sigmob、视频应用广告接口及汽水音乐开屏广告
 #!author=sea-001
 #!system=ios
-#!date=2026-12-04 09:53:00
-#!version=1.2.4
+#!date=2026-12-08 19:59:00
+#!version=1.2.5
 
 [Rule]
 # 腾讯广点通
@@ -43,10 +43,23 @@ DOMAIN,dig.bdurl.net,REJECT
 # 2026-12-04 新抓包：短剧应用广告接口（开屏/banner/悬浮，不拦内容与播放）
 URL-REGEX,^https?://[^/]+/App/[Aa]d/,REJECT
 URL-REGEX,^https?://[^/]+/App/IndexList/homeFloatAd,REJECT
+# 2026-12-08 新抓包：墨迹天气（只拦会员弹窗与第三方广告 SDK 配置，不拦天气、定位与内容卡片）
+# 自有会员弹窗接口：adnovice/novice 返回的都是“1元体验30天 / 首年特惠58元”会员弹窗
+URL-REGEX,^https://mcmn\.api\.moji\.com/operational/adnovice,REJECT
+URL-REGEX,^https://mcmn\.api\.moji\.com/operational/novice,REJECT
+# 自有广告上报（http，可直接拦；v1/v2 log 只拦 /ad/ 路径，不拦 /md/ 上报）
+DOMAIN,ad.api.moji.com,REJECT
+URL-REGEX,^http://v1\.log\.moji\.com/ad/data/print,REJECT
+URL-REGEX,^http://v2\.log\.moji\.com/ad/data2/print,REJECT
+# 第三方广告 SDK 配置：阿里 Tanx、字节 OceanEngine、穿山甲 Pangle 配置与试玩广告 SDK
+DOMAIN,sdk-config.tanx.com,REJECT
+DOMAIN,analytics.oceanengine.com,REJECT
+URL-REGEX,^https://webcast-open\.douyin\.com/webcast/openapi/pangle/setting/,REJECT
+URL-REGEX,^https://lf-cdn-tos\.bytescm\.com/obj/static/ad/,REJECT
 
 [Script]
 QishuiSplash = type=http-response, pattern=^https?:\/\/api5-l.\.qishui\.com\/luna\/advert\/splash\/(brand|launch)\/retrieve, requires-body=true, script-path=https://raw.githubusercontent.com/sea-001/ark/main/BDmusic_loon.js
 QishuiAdsConfig = type=http-response, pattern=^https?:\/\/api5-l.\.qishui\.com\/luna\/ads\/config, requires-body=true, script-path=https://raw.githubusercontent.com/sea-001/ark/main/BDmusic_loon.js
 
 [MITM]
-hostname = vsres.mqnqrdg.cn, vsres.qbhxzmv.cn, 103.39.111.180, vcache.zwtlzch.cn, vlogic.qvfic.com, api5-lf.qishui.com, api5-lq.qishui.com, api.sef5w7.com
+hostname = vsres.mqnqrdg.cn, vsres.qbhxzmv.cn, 103.39.111.180, vcache.zwtlzch.cn, vlogic.qvfic.com, api5-lf.qishui.com, api5-lq.qishui.com, api.sef5w7.com, mcmn.api.moji.com, webcast-open.douyin.com, lf-cdn-tos.bytescm.com
