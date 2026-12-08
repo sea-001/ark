@@ -2,8 +2,8 @@
 #!desc=屏蔽腾讯广点通、快手磁力引擎、Sigmob、视频应用广告接口及汽水音乐开屏广告
 #!author=sea-001
 #!system=ios
-#!date=2026-12-08 20:05:00
-#!version=1.2.7
+#!date=2026-12-08 20:20:00
+#!version=1.2.8
 
 [Rule]
 # 腾讯广点通
@@ -59,6 +59,13 @@ DOMAIN,sdk-config.tanx.com,REJECT
 DOMAIN,analytics.oceanengine.com,REJECT
 URL-REGEX,^https://webcast-open\.douyin\.com/webcast/openapi/pangle/setting/,REJECT
 URL-REGEX,^https://lf-cdn-tos\.bytescm\.com/obj/static/ad/,REJECT
+# 2026-12-08 新抓包：中华万年历（com.ireadercity.zhwll 7.6.0），自有竞价/信息流广告接口，不拦日历、提醒与资讯
+# dspad 竞价广告（开屏/插屏/卡片，返回淘宝、微博、趣头条素材），adn 信息流广告（抖音商城），ad 广告帮助接口
+DOMAIN,dspad.51wnl-cq.com,REJECT
+DOMAIN,adn.51wnl-cq.com,REJECT
+DOMAIN,ad.51wnl-cq.com,REJECT
+# 趣头条广告曝光/点击上报与素材（qquanquan.com），穿山甲配置与试玩 SDK 已在上面拦了，本次抓包里也是 404
+DOMAIN-SUFFIX,qquanquan.com,REJECT
 
 [Script]
 QishuiSplash = type=http-response, pattern=^https?:\/\/api5-l.\.qishui\.com\/luna\/advert\/splash\/(brand|launch)\/retrieve, requires-body=true, script-path=https://raw.githubusercontent.com/sea-001/ark/main/BDmusic_loon.js
