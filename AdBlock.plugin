@@ -2,8 +2,8 @@
 #!desc=屏蔽腾讯广点通、快手磁力引擎、Sigmob、视频应用广告接口及汽水音乐开屏广告
 #!author=sea-001
 #!system=ios
-#!date=2026-12-08 20:01:00
-#!version=1.2.6
+#!date=2026-12-08 20:05:00
+#!version=1.2.7
 
 [Rule]
 # 腾讯广点通
@@ -43,6 +43,10 @@ DOMAIN,dig.bdurl.net,REJECT
 # 2026-12-04 新抓包：短剧应用广告接口（开屏/banner/悬浮，不拦内容与播放）
 URL-REGEX,^https?://[^/]+/App/[Aa]d/,REJECT
 URL-REGEX,^https?://[^/]+/App/IndexList/homeFloatAd,REJECT
+# 2026-12-08 墨迹天气开屏：截图是京东开屏（materiel_id 5250078，ad_id 100010060614），上报里 is_local=true，素材已缓存在本地，本次抓包里没有拉取请求
+# 京东广告点击上报与广告图（/tgx/ 是京东推广图路径）
+DOMAIN,ccc-wt.jd.com,REJECT
+URL-REGEX,^https://img2\.360buyimg\.com/tgx/,REJECT
 # 2026-12-08 新抓包：墨迹天气（只拦会员弹窗与第三方广告 SDK 配置，不拦天气、定位与内容卡片）
 # 自有会员弹窗接口：adnovice/novice 返回的都是“1元体验30天 / 首年特惠58元”会员弹窗，整域拦，不用 MITM
 DOMAIN,mcmn.api.moji.com,REJECT
@@ -61,4 +65,4 @@ QishuiSplash = type=http-response, pattern=^https?:\/\/api5-l.\.qishui\.com\/lun
 QishuiAdsConfig = type=http-response, pattern=^https?:\/\/api5-l.\.qishui\.com\/luna\/ads\/config, requires-body=true, script-path=https://raw.githubusercontent.com/sea-001/ark/main/BDmusic_loon.js
 
 [MITM]
-hostname = vsres.mqnqrdg.cn, vsres.qbhxzmv.cn, 103.39.111.180, vcache.zwtlzch.cn, vlogic.qvfic.com, api5-lf.qishui.com, api5-lq.qishui.com, api.sef5w7.com, webcast-open.douyin.com, lf-cdn-tos.bytescm.com
+hostname = vsres.mqnqrdg.cn, vsres.qbhxzmv.cn, 103.39.111.180, vcache.zwtlzch.cn, vlogic.qvfic.com, api5-lf.qishui.com, api5-lq.qishui.com, api.sef5w7.com, webcast-open.douyin.com, lf-cdn-tos.bytescm.com, img2.360buyimg.com
