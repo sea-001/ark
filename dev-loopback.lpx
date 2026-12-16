@@ -1,0 +1,11 @@
+#!name = LocalDevVPN 代理回环
+#!desc = 把 10.7.0.1 指回本机，代替 LocalDevVPN，只开 Loon 刷新 Zeus/SideStore（需 Loon Build 1007+ 且低于 3.5.4，3.5.4 起 IP Rewrite 已删除）
+#!author = sea-001
+#!date = 2026-12-16
+
+[General]
+include-tun = 10.7.0.1/32
+ipv6-vif = off
+
+[IP Rewrite]
+10.7.0.1 = reflect
