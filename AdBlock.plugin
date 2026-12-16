@@ -1,9 +1,9 @@
 #!name=去广告
-#!desc=屏蔽腾讯广点通、快手磁力引擎、Sigmob、视频应用、汽水音乐、短剧应用、墨迹天气、中华万年历、2345万年历、中国天气广告
+#!desc=屏蔽腾讯广点通、快手磁力引擎、Sigmob、视频应用、汽水音乐、短剧应用、墨迹天气、中华万年历、2345万年历、中国天气、瓜子视频广告
 #!author=sea-001
 #!system=ios
-#!date=2026-12-08 20:30:00
-#!version=1.2.11
+#!date=2026-12-16 13:30:00
+#!version=1.2.12
 
 [Rule]
 # 腾讯广点通
@@ -40,7 +40,7 @@ DOMAIN-KEYWORD,-ad-sign.byteimg.com,REJECT
 DOMAIN,imp.voiceads.cn,REJECT
 DOMAIN,tap-dsp.iem.taptap.cn,REJECT
 DOMAIN,dig.bdurl.net,REJECT
-# 2026-12-04 新抓包：短剧应用广告接口（开屏/banner/悬浮，不拦内容与播放）
+# 2026-12-04 新抓包：短剧应用广告接口（开屏/banner/悬浮，不拦内容与播放）；2026-12-16 瓜子视频（com.lisan.Nodephoron）同框架同路径，API 域名已轮换到 api.bzxw4nfh.com，补进 MITM 名单后路径规则才能命中
 URL-REGEX,^https?://[^/]+/App/[Aa]d/,REJECT
 URL-REGEX,^https?://[^/]+/App/IndexList/homeFloatAd,REJECT
 # 2026-12-08 墨迹天气开屏：截图是京东开屏（materiel_id 5250078，ad_id 100010060614），上报里 is_local=true，素材已缓存在本地，本次抓包里没有拉取请求
@@ -91,4 +91,4 @@ QishuiSplash = type=http-response, pattern=^https?:\/\/api5-l.\.qishui\.com\/lun
 QishuiAdsConfig = type=http-response, pattern=^https?:\/\/api5-l.\.qishui\.com\/luna\/ads\/config, requires-body=true, script-path=https://raw.githubusercontent.com/sea-001/ark/main/BDmusic_loon.js
 
 [MITM]
-hostname = vsres.mqnqrdg.cn, vsres.qbhxzmv.cn, 103.39.111.180, vcache.zwtlzch.cn, vlogic.qvfic.com, api5-lf.qishui.com, api5-lq.qishui.com, api.sef5w7.com, webcast-open.douyin.com, lf-cdn-tos.bytescm.com, img2.360buyimg.com, tqtdata.weathercn.com
+hostname = vsres.mqnqrdg.cn, vsres.qbhxzmv.cn, 103.39.111.180, vcache.zwtlzch.cn, vlogic.qvfic.com, api5-lf.qishui.com, api5-lq.qishui.com, api.sef5w7.com, api.bzxw4nfh.com, webcast-open.douyin.com, lf-cdn-tos.bytescm.com, img2.360buyimg.com, tqtdata.weathercn.com
