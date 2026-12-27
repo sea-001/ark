@@ -1,0 +1,13 @@
+#!name=Reloc 网络定位改写
+#!desc=把 Apple/高德网络定位域名分流到旁路由上的 Reloc 服务（CVE-2026-114015，需 iOS 27.3 及更早，27.3.1 已修复失效）。使用前先在主配置 [Proxy] 加节点：RELOC = http,192.168.5.2,8463,always-use-connect=true，旁路由需运行 reloc 服务。选点页 http://192.168.5.2:8464/
+#!author=sea-001
+#!system=ios
+#!date=2026-12-28 04:52:00
+#!version=1.0.0
+
+[Rule]
+DOMAIN,gs-loc.apple.com,RELOC
+DOMAIN,gs-loc-cn.apple.com,RELOC
+DOMAIN,gsp-ssl.ls.apple.com,RELOC
+DOMAIN,bluedot.is.autonavi.com,RELOC
+DOMAIN,bluedot.is.autonavi.com.gds.alibabadns.com,RELOC
