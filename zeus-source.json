@@ -17,12 +17,10 @@
       "versions": [
         {
           "version": "3.7.10",
-          "buildVersion": "39",
-          "date": "2026-12-28T00:00:00+08:00",
+          "date": "2026-12-28",
           "localizedDescription": "修复 -20970 和 -29004 登录错误。",
           "downloadURL": "https://repo.getzeus.app/assets/apps/zeus/Zeus-3.7.10-39.ipa",
-          "size": 36520055,
-          "minOSVersion": "17.0"
+          "size": 36520055
         }
       ],
       "appPermissions": {
@@ -31,5 +29,9 @@
       }
     }
   ],
-  "news": []
+  "news": [],
+  "sourceURL": "https://raw.githubusercontent.com/sea-001/ark/main/zeus-source.json",
+  "featuredApps": [
+    "app.reiko.zeus"
+  ]
 }
