@@ -1,0 +1,35 @@
+{
+  "name": "sea-001 Zeus 源",
+  "identifier": "sea001.zeus.source",
+  "subtitle": "Zeus 官方包镜像源",
+  "description": "Zeus 官方未签名包，下载地址指向 getzeus.app 官方仓库。",
+  "iconURL": "https://repo.getzeus.app/assets/apps/zeus/icon.png",
+  "apps": [
+    {
+      "name": "Zeus",
+      "bundleIdentifier": "app.reiko.zeus",
+      "developerName": "Zeus",
+      "subtitle": "侧载签名工具",
+      "localizedDescription": "Zeus 3.7.10，修复 Apple Account 登录错误 -20970 和 -29004。",
+      "iconURL": "https://repo.getzeus.app/assets/apps/zeus/icon.png",
+      "tintColor": "D63384",
+      "category": "utilities",
+      "versions": [
+        {
+          "version": "3.7.10",
+          "buildVersion": "39",
+          "date": "2026-12-28T00:00:00+08:00",
+          "localizedDescription": "修复 -20970 和 -29004 登录错误。",
+          "downloadURL": "https://repo.getzeus.app/assets/apps/zeus/Zeus-3.7.10-39.ipa",
+          "size": 36520055,
+          "minOSVersion": "17.0"
+        }
+      ],
+      "appPermissions": {
+        "entitlements": [],
+        "privacy": {}
+      }
+    }
+  ],
+  "news": []
+}
